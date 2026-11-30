@@ -1,15 +1,19 @@
 {
-  "name": "orangehrm",
+  "name": "orangehrm-playwright",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {},
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:login": "npx playwright test tests/login.spec.ts",
+    "test:report": "npx playwright show-report",
+    "test:debug": "npx playwright test --debug"
+  },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11"
+    "@playwright/test": "^1.0.0",
+    "@types/node": "^26.6.11",
+    "dotenv": "^16.0.0",
+    "ts-node": "^10.0.0",
+    "typescript": "^5.0.0"
   }
 }

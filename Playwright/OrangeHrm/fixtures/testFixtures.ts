@@ -1,14 +1,28 @@
 import { test as base, expect } from "@playwright/test";
 import { LoginPage } from "../pages/loginPage";
+import { DashboardPage } from "../pages/dashboardPage";
+import { LeavePage } from "../pages/leavePage";
 
 type AppFixtures = {
   loginPage: LoginPage;
+  dashboardPage: DashboardPage;
+  leavePage: LeavePage;
 };
 
 export const test = base.extend<AppFixtures>({
   loginPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
     await use(loginPage);
+  },
+
+  dashboardPage: async ({ page }, use) => {
+    const dashboardPage = new DashboardPage(page);
+    await use(dashboardPage);
+  },
+
+  leavePage: async ({ page }, use) => {
+    const leavePage = new LeavePage(page);
+    await use(leavePage);
   },
 });
 export { expect };

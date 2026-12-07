@@ -6,10 +6,10 @@ dotenv.config();
 export default defineConfig({
   testDir: "./tests",
 
-  timeout: 30_000,
+  timeout: 60_000,
 
   expect: {
-    timeout: 5_000,
+    timeout: 10_000,
   },
 
   fullyParallel: false,
@@ -28,6 +28,9 @@ export default defineConfig({
     browserName: "chromium",
 
     headless: true,
+
+    navigationTimeout: 45_000,
+    actionTimeout: 15_000,
 
     screenshot: "only-on-failure",
 

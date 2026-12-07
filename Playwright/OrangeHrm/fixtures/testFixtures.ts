@@ -2,11 +2,13 @@ import { test as base, expect } from "@playwright/test";
 import { LoginPage } from "../pages/loginPage";
 import { DashboardPage } from "../pages/dashboardPage";
 import { LeavePage } from "../pages/leavePage";
+import { AdminPage } from "../pages/adminPage";
 
 type AppFixtures = {
   loginPage: LoginPage;
   dashboardPage: DashboardPage;
   leavePage: LeavePage;
+  adminPage: AdminPage;
 };
 
 export const test = base.extend<AppFixtures>({
@@ -23,6 +25,11 @@ export const test = base.extend<AppFixtures>({
   leavePage: async ({ page }, use) => {
     const leavePage = new LeavePage(page);
     await use(leavePage);
+  },
+
+  adminPage: async ({ page }, use) => {
+    const adminPage = new AdminPage(page);
+    await use(adminPage);
   },
 });
 export { expect };

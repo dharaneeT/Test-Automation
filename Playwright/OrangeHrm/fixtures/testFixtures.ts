@@ -5,6 +5,7 @@ import { LeavePage } from "../pages/leavePage";
 import { AdminPage } from "../pages/adminPage";
 import { PimPage } from "../pages/pimPage";
 import { TimePage } from "../pages/timePage";
+import { MyInfoPage } from "../pages/myInfoPage";
 
 type AppFixtures = {
   loginPage: LoginPage;
@@ -13,6 +14,7 @@ type AppFixtures = {
   adminPage: AdminPage;
   pimPage: PimPage;
   timePage: TimePage;
+  myInfoPage: MyInfoPage;
 };
 
 export const test = base.extend<AppFixtures>({
@@ -44,6 +46,11 @@ export const test = base.extend<AppFixtures>({
   timePage: async ({ page }, use) => {
     const timePage = new TimePage(page);
     await use(timePage);
+  },
+
+  myInfoPage: async ({ page }, use) => {
+    const myInfoPage = new MyInfoPage(page);
+    await use(myInfoPage);
   },
 });
 export { expect };
